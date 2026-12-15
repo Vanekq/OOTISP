@@ -4,9 +4,10 @@
 
 - **Язык генерации:** PHP (`GenType = PHP`) для классов моделей, контроллеров и перечислений.
 - **Целевой стек проекта:** PHP 8.4 / Laravel 13.x; PostgreSQL 16.
-- **Путь моделей:** `Generated/Models/<ClassName>.php` (`GenFile` stores the class filename).
-- **Путь контроллеров:** `Generated/Controllers/<ClassName>.php` (`GenFile` stores the class filename).
-- **Типы атрибутов:** типы PostgreSQL, соответствующие существующему справочнику EA (например `INTEGER`, `SMALLINT`, `TIMESTAMP`, `NUMERIC`, `BOOLEAN`, `BYTEA`, `CHAR(n)`, `TEXT`). Коллекции представлены типом `array`; перечисления имеют значения.
+- **Путь моделей:** `Generated/Models/<ClassName>.php` (в `GenFile` указан файл класса).
+- **Путь контроллеров:** `Generated/Controllers/<ClassName>.php` (в `GenFile` указан файл класса).
+- **Типы атрибутов:** типы PostgreSQL, соответствующие справочнику EA (например `INTEGER`, `SMALLINT`, `TIMESTAMP`, `NUMERIC`, `BOOLEAN`, `BYTEA`, `CHAR(n)`, `TEXT`). Коллекции — `array`; перечисления имеют значения.
+- **Терминология акторов:** `UserController` обслуживает актора «Пользователь» при регистрации и входе; `AuthorizedUserController` — актора «Авторизованный пользователь» в покупательских сценариях. «Авторизованный пользователь» — состояние сессии, а не отдельная постоянная роль аккаунта.
 
 ## Генерация в Enterprise Architect
 

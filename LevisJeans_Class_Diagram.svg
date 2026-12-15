@@ -13,8 +13,6 @@
 <path class="link" d="M1435,620 L1435,2852"/>
 <path class="link" d="M1435,620 L1435,2168"/>
 <path class="link" d="M1435,620 L1435,2624"/>
-<path class="link" d="M1435,620 L1435,3308"/>
-<path class="link" d="M1435,620 L1435,3536"/>
 <path class="link" d="M3435,2134 L1435,620"/>
 <path class="link" d="M3435,620 L1435,620"/>
 <path class="link" d="M3435,620 L3435,984"/>
@@ -74,14 +72,16 @@
 <path class="link dep" d="M505,7359 L435,1770"/>
 <path class="link dep" d="M2505,6979 L2505,5354"/>
 <path class="link dep" d="M2505,6979 L2505,5583"/>
+<path class="link dep" d="M1435,4788 L4480,200"/>
+<path class="link dep" d="M435,2818 L435,620"/>
+<path class="link dep" d="M435,2818 L435,1440"/>
 <rect class="enum" x="140" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="154" y="230">UserRole</text>
 <line class="divider" x1="140" y1="240" x2="540" y2="240"/>
-<text class="attr" x="152" y="263">+GUEST</text>
-<text class="attr" x="152" y="285">+USER</text>
-<text class="attr" x="152" y="307">+MANAGER</text>
-<text class="attr" x="152" y="329">+COURIER</text>
-<text class="attr" x="152" y="351">+DIRECTOR</text>
+<text class="attr" x="152" y="263">+USER</text>
+<text class="attr" x="152" y="285">+MANAGER</text>
+<text class="attr" x="152" y="307">+COURIER</text>
+<text class="attr" x="152" y="329">+DIRECTOR</text>
 <rect class="enum" x="830" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="844" y="230">UserStatus</text>
 <line class="divider" x1="830" y1="240" x2="1230" y2="240"/>
@@ -112,17 +112,16 @@
 <text class="attr" x="2912" y="285">+PAID</text>
 <text class="attr" x="2912" y="307">+FAILED</text>
 <text class="attr" x="2912" y="329">+REFUNDED</text>
-<rect class="enum" x="3590" y="200" width="400" height="180" rx="8"/>
-<text class="name" x="3604" y="230">JeansSizeType</text>
-<line class="divider" x1="3590" y1="240" x2="3990" y2="240"/>
-<text class="attr" x="3602" y="263">+WAIST_INCHES</text>
-<text class="attr" x="3602" y="285">+EUROPEAN</text>
-<text class="attr" x="3602" y="307">+ALPHA</text>
 <rect class="enum" x="4280" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="4294" y="230">SortDirection</text>
 <line class="divider" x1="4280" y1="240" x2="4680" y2="240"/>
 <text class="attr" x="4292" y="263">+ASC</text>
 <text class="attr" x="4292" y="285">+DESC</text>
+<rect class="enum" x="4280" y="200" width="400" height="160" rx="8"/>
+<text class="name" x="4294" y="230">SortField</text>
+<line class="divider" x1="4280" y1="240" x2="4680" y2="240"/>
+<text class="attr" x="4292" y="263">+PRICE</text>
+<text class="attr" x="4292" y="285">+POPULARITY</text>
 <rect class="node" x="140" y="620" width="590" height="284" rx="8"/>
 <text class="name" x="154" y="650">users</text>
 <line class="divider" x1="140" y1="660" x2="730" y2="660"/>
@@ -168,6 +167,13 @@
 <text class="attr" x="152" y="2357">+phone : TEXT</text>
 <text class="attr" x="152" y="2379">+code : TEXT</text>
 <text class="attr" x="152" y="2401">+expiresAt : TIMESTAMP</text>
+<rect class="node" x="140" y="2818" width="590" height="182" rx="8"/>
+<text class="name" x="154" y="2848">AuthorizedUser</text>
+<line class="divider" x1="140" y1="2858" x2="730" y2="2858"/>
+<text class="attr" x="152" y="2881">+userId : BIGINT</text>
+<text class="attr" x="152" y="2903">+sessionId : BIGINT</text>
+<text class="attr" x="152" y="2925">+role : UserRole</text>
+<text class="attr" x="152" y="2947">+authenticatedAt : TIMESTAMP</text>
 <rect class="node" x="140" y="2556" width="590" height="182" rx="8"/>
 <text class="name" x="154" y="2586">AuthenticationResult</text>
 <line class="divider" x1="140" y1="2596" x2="730" y2="2596"/>
@@ -219,8 +225,6 @@
 <text class="attr" x="1152" y="881">+composition_id : INTEGER</text>
 <text class="attr" x="1152" y="903">+picture_id : INTEGER</text>
 <text class="attr" x="1152" y="925">+brand_id : SMALLINT</text>
-<text class="attr" x="1152" y="947">+wash_id : INTEGER</text>
-<text class="attr" x="1152" y="969">+gender_id : SMALLINT</text>
 <rect class="node" x="1140" y="1256" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="1286">product_categories</text>
 <line class="divider" x1="1140" y1="1296" x2="1730" y2="1296"/>
@@ -266,16 +270,6 @@
 <line class="divider" x1="1140" y1="3120" x2="1730" y2="3120"/>
 <text class="attr" x="1152" y="3143">+id : SMALLINT</text>
 <text class="attr" x="1152" y="3165">+color_name : char(50)</text>
-<rect class="node" x="1140" y="3308" width="590" height="148" rx="8"/>
-<text class="name" x="1154" y="3338">washes</text>
-<line class="divider" x1="1140" y1="3348" x2="1730" y2="3348"/>
-<text class="attr" x="1152" y="3371">+id : INTEGER</text>
-<text class="attr" x="1152" y="3393">+wash_name : char(100)</text>
-<rect class="node" x="1140" y="3536" width="590" height="148" rx="8"/>
-<text class="name" x="1154" y="3566">genders</text>
-<line class="divider" x1="1140" y1="3576" x2="1730" y2="3576"/>
-<text class="attr" x="1152" y="3599">+id : SMALLINT</text>
-<text class="attr" x="1152" y="3621">+gender_name : char(50)</text>
 <rect class="node" x="1140" y="3764" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="3794">product_pictures</text>
 <line class="divider" x1="1140" y1="3804" x2="1730" y2="3804"/>
@@ -300,11 +294,12 @@
 <text class="attr" x="1152" y="4531">+cut : TEXT</text>
 <text class="attr" x="1152" y="4553">+color : TEXT</text>
 <text class="attr" x="1152" y="4575">+minPrice : NUMERIC</text>
-<text class="attr" x="1152" y="4597">+maxPrice : NUMERIC</text>
+<text class="attr" x="1152" y="4597">+composition : TEXT</text>
+<text class="attr" x="1152" y="4619">+maxPrice : NUMERIC</text>
 <rect class="node" x="1140" y="4788" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="4818">JeansSort</text>
 <line class="divider" x1="1140" y1="4828" x2="1730" y2="4828"/>
-<text class="attr" x="1152" y="4851">+field : TEXT</text>
+<text class="attr" x="1152" y="4851">+field : SortField</text>
 <text class="attr" x="1152" y="4873">+direction : TEXT</text>
 <rect class="node" x="1140" y="5016" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="5046">CatalogList</text>
@@ -498,14 +493,14 @@
 <text class="attr" x="152" y="5417">+handleRequest()</text>
 <text class="attr" x="152" y="5439">+dispatchByRole()</text>
 <rect class="node" x="140" y="5555" width="730" height="187" rx="8"/>
-<text class="name" x="154" y="5585">GuestController</text>
+<text class="name" x="154" y="5585">UserController</text>
 <line class="divider" x1="140" y1="5595" x2="870" y2="5595"/>
-<text class="attr" x="152" y="5618">+showCatalog()</text>
+<text class="attr" x="152" y="5618">+showPublicCatalog()</text>
 <text class="attr" x="152" y="5640">+register()</text>
 <text class="attr" x="152" y="5662">+login()</text>
 <text class="attr" x="152" y="5684">+verifySms()</text>
 <rect class="node" x="140" y="5812" width="730" height="215" rx="8"/>
-<text class="name" x="154" y="5842">UserController</text>
+<text class="name" x="154" y="5842">AuthorizedUserController</text>
 <line class="divider" x1="140" y1="5852" x2="870" y2="5852"/>
 <text class="attr" x="152" y="5875">+showCatalog()</text>
 <text class="attr" x="152" y="5897">+showCart()</text>
@@ -570,7 +565,7 @@
 <text class="attr" x="1152" y="6037">+renderCatalog()</text>
 <text class="attr" x="1152" y="6059">+renderJeansDetails()</text>
 <rect class="node" x="1140" y="6175" width="730" height="131" rx="8"/>
-<text class="name" x="1154" y="6205">GuestPageController</text>
+<text class="name" x="1154" y="6205">UserPageController</text>
 <line class="divider" x1="1140" y1="6215" x2="1870" y2="6215"/>
 <text class="attr" x="1152" y="6238">+renderRegistration()</text>
 <text class="attr" x="1152" y="6260">+renderLogin()</text>
