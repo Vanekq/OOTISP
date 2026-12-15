@@ -1,12 +1,12 @@
 # ЛР7 — Диаграмма классов онлайн-магазина джинсов Levi’s
 
-Диаграмма в `LevisJeans.qea`, пакет **«Лабораторная работа №7 — Диаграмма классов»**. Названия сверены с Use Case: **Пользователь** выполняет регистрацию и авторизацию; после входа он представлен как **Авторизованный пользователь**. Роли «Гость» в проекте нет. Отдельный класс `AuthorizedUser` описывает контекст активной сессии; постоянные роли аккаунта перечислены отдельно.
+Диаграмма в `LevisJeans.qea`, пакет **«Лабораторная работа №7 — Диаграмма классов»**. Структура повторяет NVIDIA: пакет `levis` содержит вложенные `Models` и `Controllers`, классы предметной области и модели таблиц PostgreSQL, контроллеры сценариев и перечисления.
 
-Параметры карточки и фильтра совпадают с Use Case: размер, посадка, крой, состав ткани, цвет и цена. Сортировка задана по цене или продаваемости. В связанном компонентном задании также исправлены остатки терминов про гостя, шины и рыболовные товары.
+Названия и поля сверены с предыдущими Use Case. **Пользователь** проходит регистрацию и авторизацию; после входа он представлен как **Авторизованный пользователь**. «Гостя» в проекте нет. Поля карточки и фильтра — только прежние критерии: размер, посадка, крой, состав ткани, цвет и цена; сортировка — по цене или продаваемости.
 
 [PNG-предпросмотр](LevisJeans_Class_Diagram.png) · [SVG](LevisJeans_Class_Diagram.svg) · [настройка генерации](CODE_GENERATION.md).
 
-**В диаграмме:** 106 классов и перечислений, 72 связей. Генерация настроена на PHP; типы атрибутов приведены к PostgreSQL 16.
+**В диаграмме:** 105 классов/перечислений, 72 связи. Для всех элементов настроена генерация PHP; типы полей согласованы с PostgreSQL 16.
 
 ```mermaid
 classDiagram
@@ -42,15 +42,11 @@ classDiagram
       +FAILED
       +REFUNDED
     }
-    class SortDirection {
-      +ASC
-      +DESC
-    }
     class SortField {
       +PRICE
       +POPULARITY
     }
-    class users {
+    class User {
       +id: INTEGER
       +phone: CHAR(13)
       +password_hash: BYTEA
@@ -58,15 +54,15 @@ classDiagram
       +user_status_id: INTEGER
       +created_at: TIMESTAMP
     }
-    class user_roles {
+    class Role {
       +id: SMALLINT
       +role_name: char(50)
     }
-    class user_statuses {
+    class AccountStatusRecord {
       +id: INTEGER
       +status_name: char(50)
     }
-    class sessions {
+    class Session {
       +id: INTEGER
       +user_id: INTEGER
       +session_start_time: TIMESTAMP
@@ -99,32 +95,32 @@ classDiagram
       +role: TEXT
       +success: BOOLEAN
     }
-    class apartments {
+    class Address {
       +id: INTEGER
       +street_id: INTEGER
       +house_number: char(20)
       +apartment_number: INTEGER
     }
-    class streets {
+    class Street {
       +id: INTEGER
       +city_id: INTEGER
       +street_type_id: INTEGER
       +street_name: char(100)
     }
-    class street_types {
+    class StreetType {
       +id: INTEGER
       +type_name: char(50)
     }
-    class cities {
+    class City {
       +id: INTEGER
       +region_id: INTEGER
       +city_name: char(50)
     }
-    class regions {
+    class Region {
       +id: INTEGER
       +region_name: char(50)
     }
-    class jeans {
+    class Jeans {
       +id: INTEGER
       +name: char(255)
       +category_id: SMALLINT
@@ -138,43 +134,43 @@ classDiagram
       +picture_id: INTEGER
       +brand_id: SMALLINT
     }
-    class product_categories {
+    class JeansCategory {
       +id: SMALLINT
       +category_name: char(100)
     }
-    class brands {
+    class Brand {
       +id: SMALLINT
       +brand_name: char(100)
     }
-    class product_models {
+    class JeansModel {
       +id: SMALLINT
       +model_name: char(100)
     }
-    class materials {
+    class DenimMaterial {
       +id: SMALLINT
       +material_name: char(100)
     }
-    class compositions {
+    class FabricComposition {
       +id: INTEGER
       +composition_name: char(100)
     }
-    class fits {
+    class Fit {
       +id: INTEGER
       +fit_name: char(100)
     }
-    class cuts {
+    class JeansCut {
       +id: INTEGER
       +cut_name: char(100)
     }
-    class sizes {
+    class JeansSize {
       +id: INTEGER
       +size_value: INTEGER
     }
-    class colors {
+    class Color {
       +id: SMALLINT
       +color_name: char(50)
     }
-    class product_pictures {
+    class JeansPicture {
       +id: INTEGER
       +picture_url: char(255)
     }
@@ -192,14 +188,12 @@ classDiagram
       +size: TEXT
       +fit: TEXT
       +cut: TEXT
-      +color: TEXT
-      +minPrice: NUMERIC
       +composition: TEXT
-      +maxPrice: NUMERIC
+      +color: TEXT
+      +price: NUMERIC
     }
     class JeansSort {
       +field: SortField
-      +direction: TEXT
     }
     class CatalogList {
       +items: array
@@ -221,7 +215,7 @@ classDiagram
       +sizeId: INTEGER
       +availableQuantity: INTEGER
     }
-    class carts {
+    class Cart {
       +id: INTEGER
       +session_id: INTEGER
       +product_id: INTEGER
@@ -243,11 +237,10 @@ classDiagram
       +items: array
       +total: NUMERIC
     }
-    class sales {
+    class Sale {
       +id: INTEGER
       +store_id: INTEGER
       +user_id: INTEGER
-      + 
       +sale_price: INTEGER
       +quantity: INTEGER
       +sold_quantity: INTEGER
@@ -260,7 +253,7 @@ classDiagram
       +delivery_status_id: INTEGER
       +pay_time: TIMESTAMP
     }
-    class order_statuses {
+    class OrderStatusRecord {
       +id: INTEGER
       +status_name: char(50)
     }
@@ -292,7 +285,7 @@ classDiagram
       +amount: NUMERIC
       +method: TEXT
     }
-    class transactions {
+    class Transaction {
       +id: INTEGER
       +sale_id: INTEGER
       +user_id: INTEGER
@@ -302,7 +295,7 @@ classDiagram
       +paid_at: TIMESTAMP
       +successful: BOOLEAN
     }
-    class store {
+    class StockBatch {
       +id: INTEGER
       +product_id: INTEGER
       +supplier_id: INTEGER
@@ -310,7 +303,7 @@ classDiagram
       +purchase_price: INTEGER
       +arrival_date: TIMESTAMP
     }
-    class suppliers {
+    class Supplier {
       +id: INTEGER
       +company_name: char(100)
       +address: char(150)
@@ -333,14 +326,14 @@ classDiagram
       +deliveryTime: TIMESTAMP
       +deliveryCost: NUMERIC
     }
-    class catalog {
+    class CatalogItem {
       +id: INTEGER
       +product_id: INTEGER
       +retail_price: INTEGER
       +is_active: BOOLEAN
       +added_at: TIMESTAMP
     }
-    class director {
+    class DirectorReportSettings {
       +id: INTEGER
       +user_id: INTEGER
       +type: char(50)
@@ -545,34 +538,34 @@ classDiagram
     class NetworkPrinterController {
       +printDocument()
     }
-    jeans --> product_categories
-    jeans --> brands
-    jeans --> product_models
-    jeans --> materials
-    jeans --> fits
-    jeans --> colors
-    jeans --> product_pictures
-    jeans --> sizes
-    jeans --> compositions
-    jeans --> cuts
-    catalog --> jeans
-    store --> jeans
-    store --> suppliers
-    carts --> sessions
-    carts --> jeans
-    sales --> store
-    sales --> users
-    sales --> order_statuses
-    sales --> apartments
-    sessions --> users
-    users --> user_roles
-    users --> user_statuses
-    transactions --> users
-    apartments --> streets
-    director --> users
-    streets --> cities
-    streets --> street_types
-    cities --> regions
+    Jeans --> JeansCategory
+    Jeans --> Brand
+    Jeans --> JeansModel
+    Jeans --> DenimMaterial
+    Jeans --> Fit
+    Jeans --> Color
+    Jeans --> JeansPicture
+    Jeans --> JeansSize
+    Jeans --> FabricComposition
+    Jeans --> JeansCut
+    CatalogItem --> Jeans
+    StockBatch --> Jeans
+    StockBatch --> Supplier
+    Cart --> Session
+    Cart --> Jeans
+    Sale --> StockBatch
+    Sale --> User
+    Sale --> OrderStatusRecord
+    Sale --> Address
+    Session --> User
+    User --> Role
+    User --> AccountStatusRecord
+    Transaction --> User
+    Address --> Street
+    DirectorReportSettings --> User
+    Street --> City
+    Street --> StreetType
+    City --> Region
     CatalogController ..> JeansRepository
     CatalogController ..> FilterSortingController
     FilterSortingController ..> JeansFilter
@@ -598,12 +591,12 @@ classDiagram
     ServerController ..> ManagerController
     ServerController ..> CourierController
     ServerController ..> DirectorController
-    JeansRepository ..> jeans
-    OrderRepository ..> sales
-    CartRepository ..> carts
-    StockRepository ..> store
-    UserRepository ..> users
-    ReportRepository ..> director
+    JeansRepository ..> Jeans
+    OrderRepository ..> Sale
+    CartRepository ..> Cart
+    StockRepository ..> StockBatch
+    UserRepository ..> User
+    ReportRepository ..> DirectorReportSettings
     CatalogController ..> JeansView
     CartController ..> CartItem
     OrderController ..> Order
@@ -615,8 +608,8 @@ classDiagram
     DataBaseController ..> JeansRepository
     DataBaseController ..> OrderRepository
     JeansSort ..> SortField
-    AuthorizedUser ..> users
-    AuthorizedUser ..> sessions
+    AuthorizedUser ..> User
+    AuthorizedUser ..> Session
 ```
 
-`AuthorizedUser` — тот же пользователь с активной сессией, а не отдельная постоянная роль. В `UserRole` перечислены роли аккаунтов: USER, MANAGER, COURIER и DIRECTOR.
+`UserRole` хранит постоянные роли аккаунта; `AuthorizedUser` представляет того же пользователя с активной сессией. Дополнительные параметры джинсов в диаграмму не добавлялись.
