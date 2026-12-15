@@ -76,387 +76,422 @@
 <path class="link dep" d="M2505,6979 L2505,5583"/>
 <rect class="enum" x="140" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="154" y="230">UserRole</text>
+<line class="divider" x1="140" y1="240" x2="540" y2="240"/>
+<text class="attr" x="152" y="263">+GUEST</text>
+<text class="attr" x="152" y="285">+USER</text>
+<text class="attr" x="152" y="307">+MANAGER</text>
+<text class="attr" x="152" y="329">+COURIER</text>
+<text class="attr" x="152" y="351">+DIRECTOR</text>
 <rect class="enum" x="830" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="844" y="230">UserStatus</text>
+<line class="divider" x1="830" y1="240" x2="1230" y2="240"/>
+<text class="attr" x="842" y="263">+PENDING_SMS</text>
+<text class="attr" x="842" y="285">+ACTIVE</text>
+<text class="attr" x="842" y="307">+BLOCKED</text>
 <rect class="enum" x="1520" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="1534" y="230">OrderStatus</text>
+<line class="divider" x1="1520" y1="240" x2="1920" y2="240"/>
+<text class="attr" x="1532" y="263">+CREATED</text>
+<text class="attr" x="1532" y="285">+PAID</text>
+<text class="attr" x="1532" y="307">+CONFIRMED</text>
+<text class="attr" x="1532" y="329">+IN_DELIVERY</text>
+<text class="attr" x="1532" y="351">+DELIVERED</text>
+<text class="attr" x="1532" y="373">+CANCELLED</text>
 <rect class="enum" x="2210" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="2224" y="230">DeliveryStatus</text>
+<line class="divider" x1="2210" y1="240" x2="2610" y2="240"/>
+<text class="attr" x="2222" y="263">+PENDING</text>
+<text class="attr" x="2222" y="285">+ASSIGNED</text>
+<text class="attr" x="2222" y="307">+IN_TRANSIT</text>
+<text class="attr" x="2222" y="329">+DELIVERED</text>
+<text class="attr" x="2222" y="351">+CANCELLED</text>
 <rect class="enum" x="2900" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="2914" y="230">PaymentStatus</text>
+<line class="divider" x1="2900" y1="240" x2="3300" y2="240"/>
+<text class="attr" x="2912" y="263">+PENDING</text>
+<text class="attr" x="2912" y="285">+PAID</text>
+<text class="attr" x="2912" y="307">+FAILED</text>
+<text class="attr" x="2912" y="329">+REFUNDED</text>
 <rect class="enum" x="3590" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="3604" y="230">JeansSizeType</text>
+<line class="divider" x1="3590" y1="240" x2="3990" y2="240"/>
+<text class="attr" x="3602" y="263">+WAIST_INCHES</text>
+<text class="attr" x="3602" y="285">+EUROPEAN</text>
+<text class="attr" x="3602" y="307">+ALPHA</text>
 <rect class="enum" x="4280" y="200" width="400" height="180" rx="8"/>
 <text class="name" x="4294" y="230">SortDirection</text>
+<line class="divider" x1="4280" y1="240" x2="4680" y2="240"/>
+<text class="attr" x="4292" y="263">+ASC</text>
+<text class="attr" x="4292" y="285">+DESC</text>
 <rect class="node" x="140" y="620" width="590" height="284" rx="8"/>
 <text class="name" x="154" y="650">users</text>
 <line class="divider" x1="140" y1="660" x2="730" y2="660"/>
-<text class="attr" x="152" y="683">+id : INT</text>
-<text class="attr" x="152" y="705">+phone : BYTE(13)</text>
-<text class="attr" x="152" y="727">+password_hash : BYNARY(32)</text>
-<text class="attr" x="152" y="749">+user_role_id : TINYINT</text>
-<text class="attr" x="152" y="771">+user_status_id : INT</text>
+<text class="attr" x="152" y="683">+id : INTEGER</text>
+<text class="attr" x="152" y="705">+phone : CHAR(13)</text>
+<text class="attr" x="152" y="727">+password_hash : BYTEA</text>
+<text class="attr" x="152" y="749">+user_role_id : SMALLINT</text>
+<text class="attr" x="152" y="771">+user_status_id : INTEGER</text>
 <text class="attr" x="152" y="793">+created_at : TIMESTAMP</text>
 <rect class="node" x="140" y="984" width="590" height="148" rx="8"/>
 <text class="name" x="154" y="1014">user_roles</text>
 <line class="divider" x1="140" y1="1024" x2="730" y2="1024"/>
-<text class="attr" x="152" y="1047">+id : TINYINT</text>
-<text class="attr" x="152" y="1069">+role_name : CHAR(50)</text>
+<text class="attr" x="152" y="1047">+id : SMALLINT</text>
+<text class="attr" x="152" y="1069">+role_name : char(50)</text>
 <rect class="node" x="140" y="1212" width="590" height="148" rx="8"/>
 <text class="name" x="154" y="1242">user_statuses</text>
 <line class="divider" x1="140" y1="1252" x2="730" y2="1252"/>
-<text class="attr" x="152" y="1275">+id : INT</text>
-<text class="attr" x="152" y="1297">+status_name : CHAR(50)</text>
+<text class="attr" x="152" y="1275">+id : INTEGER</text>
+<text class="attr" x="152" y="1297">+status_name : char(50)</text>
 <rect class="node" x="140" y="1440" width="590" height="250" rx="8"/>
 <text class="name" x="154" y="1470">sessions</text>
 <line class="divider" x1="140" y1="1480" x2="730" y2="1480"/>
-<text class="attr" x="152" y="1503">+id : INT</text>
-<text class="attr" x="152" y="1525">+user_id : INT</text>
+<text class="attr" x="152" y="1503">+id : INTEGER</text>
+<text class="attr" x="152" y="1525">+user_id : INTEGER</text>
 <text class="attr" x="152" y="1547">+session_start_time : TIMESTAMP</text>
 <text class="attr" x="152" y="1569">+session_end_time : TIMESTAMP</text>
 <text class="attr" x="152" y="1591">+is_valid : BOOLEAN</text>
 <rect class="node" x="140" y="1770" width="590" height="182" rx="8"/>
 <text class="name" x="154" y="1800">UserSession</text>
 <line class="divider" x1="140" y1="1810" x2="730" y2="1810"/>
-<text class="attr" x="152" y="1833">+userId : INT</text>
-<text class="attr" x="152" y="1855">+startedAt : DATETIME</text>
-<text class="attr" x="152" y="1877">+expiresAt : DATETIME</text>
+<text class="attr" x="152" y="1833">+userId : INTEGER</text>
+<text class="attr" x="152" y="1855">+startedAt : TIMESTAMP</text>
+<text class="attr" x="152" y="1877">+expiresAt : TIMESTAMP</text>
 <rect class="node" x="140" y="2032" width="590" height="182" rx="8"/>
 <text class="name" x="154" y="2062">RegistrationData</text>
 <line class="divider" x1="140" y1="2072" x2="730" y2="2072"/>
-<text class="attr" x="152" y="2095">+phone : STRING</text>
-<text class="attr" x="152" y="2117">+password : STRING</text>
-<text class="attr" x="152" y="2139">+smsCode : STRING</text>
+<text class="attr" x="152" y="2095">+phone : TEXT</text>
+<text class="attr" x="152" y="2117">+password : TEXT</text>
+<text class="attr" x="152" y="2139">+smsCode : TEXT</text>
 <rect class="node" x="140" y="2294" width="590" height="182" rx="8"/>
 <text class="name" x="154" y="2324">SmsCode</text>
 <line class="divider" x1="140" y1="2334" x2="730" y2="2334"/>
-<text class="attr" x="152" y="2357">+phone : STRING</text>
-<text class="attr" x="152" y="2379">+code : STRING</text>
-<text class="attr" x="152" y="2401">+expiresAt : DATETIME</text>
+<text class="attr" x="152" y="2357">+phone : TEXT</text>
+<text class="attr" x="152" y="2379">+code : TEXT</text>
+<text class="attr" x="152" y="2401">+expiresAt : TIMESTAMP</text>
 <rect class="node" x="140" y="2556" width="590" height="182" rx="8"/>
 <text class="name" x="154" y="2586">AuthenticationResult</text>
 <line class="divider" x1="140" y1="2596" x2="730" y2="2596"/>
-<text class="attr" x="152" y="2619">+userId : INT</text>
-<text class="attr" x="152" y="2641">+role : STRING</text>
+<text class="attr" x="152" y="2619">+userId : INTEGER</text>
+<text class="attr" x="152" y="2641">+role : TEXT</text>
 <text class="attr" x="152" y="2663">+success : BOOLEAN</text>
 <rect class="node" x="140" y="2818" width="590" height="216" rx="8"/>
 <text class="name" x="154" y="2848">apartments</text>
 <line class="divider" x1="140" y1="2858" x2="730" y2="2858"/>
-<text class="attr" x="152" y="2881">+id : INT</text>
-<text class="attr" x="152" y="2903">+street_id : INT</text>
-<text class="attr" x="152" y="2925">+house_number : CHAR(20)</text>
-<text class="attr" x="152" y="2947">+apartment_number : INT</text>
+<text class="attr" x="152" y="2881">+id : INTEGER</text>
+<text class="attr" x="152" y="2903">+street_id : INTEGER</text>
+<text class="attr" x="152" y="2925">+house_number : char(20)</text>
+<text class="attr" x="152" y="2947">+apartment_number : INTEGER</text>
 <rect class="node" x="140" y="3114" width="590" height="216" rx="8"/>
 <text class="name" x="154" y="3144">streets</text>
 <line class="divider" x1="140" y1="3154" x2="730" y2="3154"/>
-<text class="attr" x="152" y="3177">+id : INT</text>
-<text class="attr" x="152" y="3199">+city_id : INT</text>
-<text class="attr" x="152" y="3221">+street_type_id : INT</text>
-<text class="attr" x="152" y="3243">+street_name : CHAR(100)</text>
+<text class="attr" x="152" y="3177">+id : INTEGER</text>
+<text class="attr" x="152" y="3199">+city_id : INTEGER</text>
+<text class="attr" x="152" y="3221">+street_type_id : INTEGER</text>
+<text class="attr" x="152" y="3243">+street_name : char(100)</text>
 <rect class="node" x="140" y="3410" width="590" height="148" rx="8"/>
 <text class="name" x="154" y="3440">street_types</text>
 <line class="divider" x1="140" y1="3450" x2="730" y2="3450"/>
-<text class="attr" x="152" y="3473">+id : INT</text>
-<text class="attr" x="152" y="3495">+type_name : CHAR(50)</text>
+<text class="attr" x="152" y="3473">+id : INTEGER</text>
+<text class="attr" x="152" y="3495">+type_name : char(50)</text>
 <rect class="node" x="140" y="3638" width="590" height="182" rx="8"/>
 <text class="name" x="154" y="3668">cities</text>
 <line class="divider" x1="140" y1="3678" x2="730" y2="3678"/>
-<text class="attr" x="152" y="3701">+id : INT</text>
-<text class="attr" x="152" y="3723">+region_id : INT</text>
-<text class="attr" x="152" y="3745">+city_name : CHAR(50)</text>
+<text class="attr" x="152" y="3701">+id : INTEGER</text>
+<text class="attr" x="152" y="3723">+region_id : INTEGER</text>
+<text class="attr" x="152" y="3745">+city_name : char(50)</text>
 <rect class="node" x="140" y="3900" width="590" height="148" rx="8"/>
 <text class="name" x="154" y="3930">regions</text>
 <line class="divider" x1="140" y1="3940" x2="730" y2="3940"/>
-<text class="attr" x="152" y="3963">+id : INT</text>
-<text class="attr" x="152" y="3985">+region_name : CHAR(50)</text>
+<text class="attr" x="152" y="3963">+id : INTEGER</text>
+<text class="attr" x="152" y="3985">+region_name : char(50)</text>
 <rect class="node" x="1140" y="620" width="590" height="556" rx="8"/>
 <text class="name" x="1154" y="650">jeans</text>
 <line class="divider" x1="1140" y1="660" x2="1730" y2="660"/>
-<text class="attr" x="1152" y="683">+id : INT</text>
-<text class="attr" x="1152" y="705">+name : CHAR(255)</text>
-<text class="attr" x="1152" y="727">+category_id : TINYINT</text>
-<text class="attr" x="1152" y="749">+model_id : TINYINT</text>
-<text class="attr" x="1152" y="771">+material_id : TINYINT</text>
-<text class="attr" x="1152" y="793">+cut_id : INT</text>
-<text class="attr" x="1152" y="815">+fit_id : INT</text>
-<text class="attr" x="1152" y="837">+color_id : INT</text>
-<text class="attr" x="1152" y="859">+size_id : INT</text>
-<text class="attr" x="1152" y="881">+composition_id : INT</text>
-<text class="attr" x="1152" y="903">+picture_id : INT</text>
-<text class="attr" x="1152" y="925">+brand_id : TINYINT</text>
-<text class="attr" x="1152" y="947">+wash_id : INT</text>
-<text class="attr" x="1152" y="969">+gender_id : TINYINT</text>
+<text class="attr" x="1152" y="683">+id : INTEGER</text>
+<text class="attr" x="1152" y="705">+name : char(255)</text>
+<text class="attr" x="1152" y="727">+category_id : SMALLINT</text>
+<text class="attr" x="1152" y="749">+model_id : SMALLINT</text>
+<text class="attr" x="1152" y="771">+material_id : SMALLINT</text>
+<text class="attr" x="1152" y="793">+cut_id : INTEGER</text>
+<text class="attr" x="1152" y="815">+fit_id : INTEGER</text>
+<text class="attr" x="1152" y="837">+color_id : INTEGER</text>
+<text class="attr" x="1152" y="859">+size_id : INTEGER</text>
+<text class="attr" x="1152" y="881">+composition_id : INTEGER</text>
+<text class="attr" x="1152" y="903">+picture_id : INTEGER</text>
+<text class="attr" x="1152" y="925">+brand_id : SMALLINT</text>
+<text class="attr" x="1152" y="947">+wash_id : INTEGER</text>
+<text class="attr" x="1152" y="969">+gender_id : SMALLINT</text>
 <rect class="node" x="1140" y="1256" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="1286">product_categories</text>
 <line class="divider" x1="1140" y1="1296" x2="1730" y2="1296"/>
-<text class="attr" x="1152" y="1319">+id : TINYINT</text>
-<text class="attr" x="1152" y="1341">+category_name : CHAR(100)</text>
+<text class="attr" x="1152" y="1319">+id : SMALLINT</text>
+<text class="attr" x="1152" y="1341">+category_name : char(100)</text>
 <rect class="node" x="1140" y="1484" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="1514">brands</text>
 <line class="divider" x1="1140" y1="1524" x2="1730" y2="1524"/>
-<text class="attr" x="1152" y="1547">+id : TINYINT</text>
-<text class="attr" x="1152" y="1569">+brand_name : CHAR(100)</text>
+<text class="attr" x="1152" y="1547">+id : SMALLINT</text>
+<text class="attr" x="1152" y="1569">+brand_name : char(100)</text>
 <rect class="node" x="1140" y="1712" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="1742">product_models</text>
 <line class="divider" x1="1140" y1="1752" x2="1730" y2="1752"/>
-<text class="attr" x="1152" y="1775">+id : TINYINT</text>
-<text class="attr" x="1152" y="1797">+model_name : CHAR(100)</text>
+<text class="attr" x="1152" y="1775">+id : SMALLINT</text>
+<text class="attr" x="1152" y="1797">+model_name : char(100)</text>
 <rect class="node" x="1140" y="1940" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="1970">materials</text>
 <line class="divider" x1="1140" y1="1980" x2="1730" y2="1980"/>
-<text class="attr" x="1152" y="2003">+id : TINYINT</text>
-<text class="attr" x="1152" y="2025">+material_name : CHAR(100)</text>
+<text class="attr" x="1152" y="2003">+id : SMALLINT</text>
+<text class="attr" x="1152" y="2025">+material_name : char(100)</text>
 <rect class="node" x="1140" y="2168" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="2198">compositions</text>
 <line class="divider" x1="1140" y1="2208" x2="1730" y2="2208"/>
-<text class="attr" x="1152" y="2231">+id : INT</text>
-<text class="attr" x="1152" y="2253">+composition_name : CHAR(100)</text>
+<text class="attr" x="1152" y="2231">+id : INTEGER</text>
+<text class="attr" x="1152" y="2253">+composition_name : char(100)</text>
 <rect class="node" x="1140" y="2396" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="2426">fits</text>
 <line class="divider" x1="1140" y1="2436" x2="1730" y2="2436"/>
-<text class="attr" x="1152" y="2459">+id : INT</text>
-<text class="attr" x="1152" y="2481">+fit_name : CHAR(100)</text>
+<text class="attr" x="1152" y="2459">+id : INTEGER</text>
+<text class="attr" x="1152" y="2481">+fit_name : char(100)</text>
 <rect class="node" x="1140" y="2624" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="2654">cuts</text>
 <line class="divider" x1="1140" y1="2664" x2="1730" y2="2664"/>
-<text class="attr" x="1152" y="2687">+id : INT</text>
-<text class="attr" x="1152" y="2709">+cut_name : CHAR(100)</text>
+<text class="attr" x="1152" y="2687">+id : INTEGER</text>
+<text class="attr" x="1152" y="2709">+cut_name : char(100)</text>
 <rect class="node" x="1140" y="2852" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="2882">sizes</text>
 <line class="divider" x1="1140" y1="2892" x2="1730" y2="2892"/>
-<text class="attr" x="1152" y="2915">+id : INT</text>
-<text class="attr" x="1152" y="2937">+size_value : INT</text>
+<text class="attr" x="1152" y="2915">+id : INTEGER</text>
+<text class="attr" x="1152" y="2937">+size_value : INTEGER</text>
 <rect class="node" x="1140" y="3080" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="3110">colors</text>
 <line class="divider" x1="1140" y1="3120" x2="1730" y2="3120"/>
-<text class="attr" x="1152" y="3143">+id : TINYINT</text>
-<text class="attr" x="1152" y="3165">+color_name : CHAR(50)</text>
+<text class="attr" x="1152" y="3143">+id : SMALLINT</text>
+<text class="attr" x="1152" y="3165">+color_name : char(50)</text>
 <rect class="node" x="1140" y="3308" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="3338">washes</text>
 <line class="divider" x1="1140" y1="3348" x2="1730" y2="3348"/>
-<text class="attr" x="1152" y="3371">+id : INT</text>
-<text class="attr" x="1152" y="3393">+wash_name : CHAR(100)</text>
+<text class="attr" x="1152" y="3371">+id : INTEGER</text>
+<text class="attr" x="1152" y="3393">+wash_name : char(100)</text>
 <rect class="node" x="1140" y="3536" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="3566">genders</text>
 <line class="divider" x1="1140" y1="3576" x2="1730" y2="3576"/>
-<text class="attr" x="1152" y="3599">+id : TINYINT</text>
-<text class="attr" x="1152" y="3621">+gender_name : CHAR(50)</text>
+<text class="attr" x="1152" y="3599">+id : SMALLINT</text>
+<text class="attr" x="1152" y="3621">+gender_name : char(50)</text>
 <rect class="node" x="1140" y="3764" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="3794">product_pictures</text>
 <line class="divider" x1="1140" y1="3804" x2="1730" y2="3804"/>
-<text class="attr" x="1152" y="3827">+id : INT</text>
-<text class="attr" x="1152" y="3849">+picture_url : CHAR(255)</text>
+<text class="attr" x="1152" y="3827">+id : INTEGER</text>
+<text class="attr" x="1152" y="3849">+picture_url : char(255)</text>
 <rect class="node" x="1140" y="3992" width="590" height="352" rx="8"/>
 <text class="name" x="1154" y="4022">JeansView</text>
 <line class="divider" x1="1140" y1="4032" x2="1730" y2="4032"/>
-<text class="attr" x="1152" y="4055">+id : INT</text>
-<text class="attr" x="1152" y="4077">+name : STRING</text>
-<text class="attr" x="1152" y="4099">+size : STRING</text>
-<text class="attr" x="1152" y="4121">+fit : STRING</text>
-<text class="attr" x="1152" y="4143">+cut : STRING</text>
-<text class="attr" x="1152" y="4165">+composition : STRING</text>
-<text class="attr" x="1152" y="4187">+color : STRING</text>
-<text class="attr" x="1152" y="4209">+price : DECIMAL</text>
+<text class="attr" x="1152" y="4055">+id : INTEGER</text>
+<text class="attr" x="1152" y="4077">+name : TEXT</text>
+<text class="attr" x="1152" y="4099">+size : TEXT</text>
+<text class="attr" x="1152" y="4121">+fit : TEXT</text>
+<text class="attr" x="1152" y="4143">+cut : TEXT</text>
+<text class="attr" x="1152" y="4165">+composition : TEXT</text>
+<text class="attr" x="1152" y="4187">+color : TEXT</text>
+<text class="attr" x="1152" y="4209">+price : NUMERIC</text>
 <rect class="node" x="1140" y="4424" width="590" height="284" rx="8"/>
 <text class="name" x="1154" y="4454">JeansFilter</text>
 <line class="divider" x1="1140" y1="4464" x2="1730" y2="4464"/>
-<text class="attr" x="1152" y="4487">+size : STRING</text>
-<text class="attr" x="1152" y="4509">+fit : STRING</text>
-<text class="attr" x="1152" y="4531">+cut : STRING</text>
-<text class="attr" x="1152" y="4553">+color : STRING</text>
-<text class="attr" x="1152" y="4575">+minPrice : DECIMAL</text>
-<text class="attr" x="1152" y="4597">+maxPrice : DECIMAL</text>
+<text class="attr" x="1152" y="4487">+size : TEXT</text>
+<text class="attr" x="1152" y="4509">+fit : TEXT</text>
+<text class="attr" x="1152" y="4531">+cut : TEXT</text>
+<text class="attr" x="1152" y="4553">+color : TEXT</text>
+<text class="attr" x="1152" y="4575">+minPrice : NUMERIC</text>
+<text class="attr" x="1152" y="4597">+maxPrice : NUMERIC</text>
 <rect class="node" x="1140" y="4788" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="4818">JeansSort</text>
 <line class="divider" x1="1140" y1="4828" x2="1730" y2="4828"/>
-<text class="attr" x="1152" y="4851">+field : STRING</text>
-<text class="attr" x="1152" y="4873">+direction : STRING</text>
+<text class="attr" x="1152" y="4851">+field : TEXT</text>
+<text class="attr" x="1152" y="4873">+direction : TEXT</text>
 <rect class="node" x="1140" y="5016" width="590" height="148" rx="8"/>
 <text class="name" x="1154" y="5046">CatalogList</text>
 <line class="divider" x1="1140" y1="5056" x2="1730" y2="5056"/>
-<text class="attr" x="1152" y="5079">+items : JeansView[]</text>
-<text class="attr" x="1152" y="5101">+total : INT</text>
+<text class="attr" x="1152" y="5079">+items : array</text>
+<text class="attr" x="1152" y="5101">+total : INTEGER</text>
 <rect class="node" x="1140" y="5244" width="590" height="216" rx="8"/>
 <text class="name" x="1154" y="5274">CatalogPage</text>
 <line class="divider" x1="1140" y1="5284" x2="1730" y2="5284"/>
-<text class="attr" x="1152" y="5307">+items : JeansView[]</text>
-<text class="attr" x="1152" y="5329">+page : INT</text>
-<text class="attr" x="1152" y="5351">+pageSize : INT</text>
-<text class="attr" x="1152" y="5373">+totalPages : INT</text>
+<text class="attr" x="1152" y="5307">+items : array</text>
+<text class="attr" x="1152" y="5329">+page : INTEGER</text>
+<text class="attr" x="1152" y="5351">+pageSize : INTEGER</text>
+<text class="attr" x="1152" y="5373">+totalPages : INTEGER</text>
 <rect class="node" x="1140" y="5540" width="590" height="182" rx="8"/>
 <text class="name" x="1154" y="5570">PageRequest</text>
 <line class="divider" x1="1140" y1="5580" x2="1730" y2="5580"/>
-<text class="attr" x="1152" y="5603">+page : INT</text>
-<text class="attr" x="1152" y="5625">+pageSize : INT</text>
+<text class="attr" x="1152" y="5603">+page : INTEGER</text>
+<text class="attr" x="1152" y="5625">+pageSize : INTEGER</text>
 <text class="attr" x="1152" y="5647">+sort : JeansSort</text>
 <rect class="node" x="1140" y="5802" width="590" height="182" rx="8"/>
 <text class="name" x="1154" y="5832">StockCheck</text>
 <line class="divider" x1="1140" y1="5842" x2="1730" y2="5842"/>
-<text class="attr" x="1152" y="5865">+productId : INT</text>
-<text class="attr" x="1152" y="5887">+sizeId : INT</text>
-<text class="attr" x="1152" y="5909">+availableQuantity : INT</text>
+<text class="attr" x="1152" y="5865">+productId : INTEGER</text>
+<text class="attr" x="1152" y="5887">+sizeId : INTEGER</text>
+<text class="attr" x="1152" y="5909">+availableQuantity : INTEGER</text>
 <rect class="node" x="2140" y="620" width="590" height="216" rx="8"/>
 <text class="name" x="2154" y="650">carts</text>
 <line class="divider" x1="2140" y1="660" x2="2730" y2="660"/>
-<text class="attr" x="2152" y="683">+id : INT</text>
-<text class="attr" x="2152" y="705">+session_id : INT</text>
-<text class="attr" x="2152" y="727">+product_id : INT</text>
-<text class="attr" x="2152" y="749">+quantity : INT</text>
+<text class="attr" x="2152" y="683">+id : INTEGER</text>
+<text class="attr" x="2152" y="705">+session_id : INTEGER</text>
+<text class="attr" x="2152" y="727">+product_id : INTEGER</text>
+<text class="attr" x="2152" y="749">+quantity : INTEGER</text>
 <rect class="node" x="2140" y="916" width="590" height="216" rx="8"/>
 <text class="name" x="2154" y="946">CartItem</text>
 <line class="divider" x1="2140" y1="956" x2="2730" y2="956"/>
-<text class="attr" x="2152" y="979">+jeansId : INT</text>
-<text class="attr" x="2152" y="1001">+sizeId : INT</text>
-<text class="attr" x="2152" y="1023">+quantity : INT</text>
-<text class="attr" x="2152" y="1045">+unitPrice : DECIMAL</text>
+<text class="attr" x="2152" y="979">+jeansId : INTEGER</text>
+<text class="attr" x="2152" y="1001">+sizeId : INTEGER</text>
+<text class="attr" x="2152" y="1023">+quantity : INTEGER</text>
+<text class="attr" x="2152" y="1045">+unitPrice : NUMERIC</text>
 <rect class="node" x="2140" y="1212" width="590" height="216" rx="8"/>
 <text class="name" x="2154" y="1242">CartRow</text>
 <line class="divider" x1="2140" y1="1252" x2="2730" y2="1252"/>
-<text class="attr" x="2152" y="1275">+name : STRING</text>
-<text class="attr" x="2152" y="1297">+size : STRING</text>
-<text class="attr" x="2152" y="1319">+quantity : INT</text>
-<text class="attr" x="2152" y="1341">+lineTotal : DECIMAL</text>
+<text class="attr" x="2152" y="1275">+name : TEXT</text>
+<text class="attr" x="2152" y="1297">+size : TEXT</text>
+<text class="attr" x="2152" y="1319">+quantity : INTEGER</text>
+<text class="attr" x="2152" y="1341">+lineTotal : NUMERIC</text>
 <rect class="node" x="2140" y="1508" width="590" height="148" rx="8"/>
 <text class="name" x="2154" y="1538">CartList</text>
 <line class="divider" x1="2140" y1="1548" x2="2730" y2="1548"/>
-<text class="attr" x="2152" y="1571">+items : CartRow[]</text>
-<text class="attr" x="2152" y="1593">+total : DECIMAL</text>
+<text class="attr" x="2152" y="1571">+items : array</text>
+<text class="attr" x="2152" y="1593">+total : NUMERIC</text>
 <rect class="node" x="2140" y="1736" width="590" height="590" rx="8"/>
 <text class="name" x="2154" y="1766">sales</text>
 <line class="divider" x1="2140" y1="1776" x2="2730" y2="1776"/>
-<text class="attr" x="2152" y="1799">+id : INT</text>
-<text class="attr" x="2152" y="1821">+store_id : INT</text>
-<text class="attr" x="2152" y="1843">+user_id : INT</text>
+<text class="attr" x="2152" y="1799">+id : INTEGER</text>
+<text class="attr" x="2152" y="1821">+store_id : INTEGER</text>
+<text class="attr" x="2152" y="1843">+user_id : INTEGER</text>
 <text class="attr" x="2152" y="1865">+ </text>
-<text class="attr" x="2152" y="1887">+sale_price : INT</text>
-<text class="attr" x="2152" y="1909">+quantity : INT</text>
-<text class="attr" x="2152" y="1931">+sold_quantity : INT</text>
+<text class="attr" x="2152" y="1887">+sale_price : INTEGER</text>
+<text class="attr" x="2152" y="1909">+quantity : INTEGER</text>
+<text class="attr" x="2152" y="1931">+sold_quantity : INTEGER</text>
 <text class="attr" x="2152" y="1953">+order_date : TIMESTAMP</text>
 <text class="attr" x="2152" y="1975">+sale_date : TIMESTAMP</text>
-<text class="attr" x="2152" y="1997">+order_status_id : INT</text>
+<text class="attr" x="2152" y="1997">+order_status_id : INTEGER</text>
 <text class="attr" x="2152" y="2019">+is_payed : BOOLEAN</text>
-<text class="attr" x="2152" y="2041">+apartment_id : INT</text>
+<text class="attr" x="2152" y="2041">+apartment_id : INTEGER</text>
 <text class="attr" x="2152" y="2063">+confirmation_date : TIMESTAMP</text>
-<text class="attr" x="2152" y="2085">+delivery_status_id : INT</text>
+<text class="attr" x="2152" y="2085">+delivery_status_id : INTEGER</text>
 <text class="attr" x="2152" y="2107">+pay_time : TIMESTAMP</text>
 <rect class="node" x="2140" y="2406" width="590" height="148" rx="8"/>
 <text class="name" x="2154" y="2436">order_statuses</text>
 <line class="divider" x1="2140" y1="2446" x2="2730" y2="2446"/>
-<text class="attr" x="2152" y="2469">+id : INT</text>
-<text class="attr" x="2152" y="2491">+status_name : CHAR(50)</text>
+<text class="attr" x="2152" y="2469">+id : INTEGER</text>
+<text class="attr" x="2152" y="2491">+status_name : char(50)</text>
 <rect class="node" x="2140" y="2634" width="590" height="250" rx="8"/>
 <text class="name" x="2154" y="2664">Order</text>
 <line class="divider" x1="2140" y1="2674" x2="2730" y2="2674"/>
-<text class="attr" x="2152" y="2697">+id : INT</text>
-<text class="attr" x="2152" y="2719">+userId : INT</text>
+<text class="attr" x="2152" y="2697">+id : INTEGER</text>
+<text class="attr" x="2152" y="2719">+userId : INTEGER</text>
 <text class="attr" x="2152" y="2741">+status : OrderStatus</text>
-<text class="attr" x="2152" y="2763">+createdAt : DATETIME</text>
-<text class="attr" x="2152" y="2785">+total : DECIMAL</text>
+<text class="attr" x="2152" y="2763">+createdAt : TIMESTAMP</text>
+<text class="attr" x="2152" y="2785">+total : NUMERIC</text>
 <rect class="node" x="2140" y="2964" width="590" height="216" rx="8"/>
 <text class="name" x="2154" y="2994">OrderItem</text>
 <line class="divider" x1="2140" y1="3004" x2="2730" y2="3004"/>
-<text class="attr" x="2152" y="3027">+jeansId : INT</text>
-<text class="attr" x="2152" y="3049">+sizeId : INT</text>
-<text class="attr" x="2152" y="3071">+quantity : INT</text>
-<text class="attr" x="2152" y="3093">+price : DECIMAL</text>
+<text class="attr" x="2152" y="3027">+jeansId : INTEGER</text>
+<text class="attr" x="2152" y="3049">+sizeId : INTEGER</text>
+<text class="attr" x="2152" y="3071">+quantity : INTEGER</text>
+<text class="attr" x="2152" y="3093">+price : NUMERIC</text>
 <rect class="node" x="2140" y="3260" width="590" height="148" rx="8"/>
 <text class="name" x="2154" y="3290">OrderList</text>
 <line class="divider" x1="2140" y1="3300" x2="2730" y2="3300"/>
-<text class="attr" x="2152" y="3323">+items : Order[]</text>
-<text class="attr" x="2152" y="3345">+total : INT</text>
+<text class="attr" x="2152" y="3323">+items : array</text>
+<text class="attr" x="2152" y="3345">+total : INTEGER</text>
 <rect class="node" x="2140" y="3488" width="590" height="216" rx="8"/>
 <text class="name" x="2154" y="3518">OrderHistoryRow</text>
 <line class="divider" x1="2140" y1="3528" x2="2730" y2="3528"/>
-<text class="attr" x="2152" y="3551">+orderId : INT</text>
-<text class="attr" x="2152" y="3573">+date : DATETIME</text>
-<text class="attr" x="2152" y="3595">+status : STRING</text>
-<text class="attr" x="2152" y="3617">+total : DECIMAL</text>
+<text class="attr" x="2152" y="3551">+orderId : INTEGER</text>
+<text class="attr" x="2152" y="3573">+date : TIMESTAMP</text>
+<text class="attr" x="2152" y="3595">+status : TEXT</text>
+<text class="attr" x="2152" y="3617">+total : NUMERIC</text>
 <rect class="node" x="2140" y="3784" width="590" height="182" rx="8"/>
 <text class="name" x="2154" y="3814">PaymentData</text>
 <line class="divider" x1="2140" y1="3824" x2="2730" y2="3824"/>
-<text class="attr" x="2152" y="3847">+orderId : INT</text>
-<text class="attr" x="2152" y="3869">+amount : DECIMAL</text>
-<text class="attr" x="2152" y="3891">+method : STRING</text>
+<text class="attr" x="2152" y="3847">+orderId : INTEGER</text>
+<text class="attr" x="2152" y="3869">+amount : NUMERIC</text>
+<text class="attr" x="2152" y="3891">+method : TEXT</text>
 <rect class="node" x="2140" y="4046" width="590" height="352" rx="8"/>
 <text class="name" x="2154" y="4076">transactions</text>
 <line class="divider" x1="2140" y1="4086" x2="2730" y2="4086"/>
-<text class="attr" x="2152" y="4109">+id : INT</text>
-<text class="attr" x="2152" y="4131">+sale_id : INT</text>
-<text class="attr" x="2152" y="4153">+user_id : INT</text>
-<text class="attr" x="2152" y="4175">+provider_reference : CHAR(100)</text>
-<text class="attr" x="2152" y="4197">+payment_method : CHAR(30)</text>
-<text class="attr" x="2152" y="4219">+amount : INT</text>
+<text class="attr" x="2152" y="4109">+id : INTEGER</text>
+<text class="attr" x="2152" y="4131">+sale_id : INTEGER</text>
+<text class="attr" x="2152" y="4153">+user_id : INTEGER</text>
+<text class="attr" x="2152" y="4175">+provider_reference : char(100)</text>
+<text class="attr" x="2152" y="4197">+payment_method : char(30)</text>
+<text class="attr" x="2152" y="4219">+amount : INTEGER</text>
 <text class="attr" x="2152" y="4241">+paid_at : TIMESTAMP</text>
 <text class="attr" x="2152" y="4263">+successful : BOOLEAN</text>
 <rect class="node" x="3140" y="620" width="590" height="284" rx="8"/>
 <text class="name" x="3154" y="650">store</text>
 <line class="divider" x1="3140" y1="660" x2="3730" y2="660"/>
-<text class="attr" x="3152" y="683">+id : INT</text>
-<text class="attr" x="3152" y="705">+product_id : INT</text>
-<text class="attr" x="3152" y="727">+supplier_id : INT</text>
-<text class="attr" x="3152" y="749">+quantity : INT</text>
-<text class="attr" x="3152" y="771">+purchase_price : INT</text>
+<text class="attr" x="3152" y="683">+id : INTEGER</text>
+<text class="attr" x="3152" y="705">+product_id : INTEGER</text>
+<text class="attr" x="3152" y="727">+supplier_id : INTEGER</text>
+<text class="attr" x="3152" y="749">+quantity : INTEGER</text>
+<text class="attr" x="3152" y="771">+purchase_price : INTEGER</text>
 <text class="attr" x="3152" y="793">+arrival_date : TIMESTAMP</text>
 <rect class="node" x="3140" y="984" width="590" height="182" rx="8"/>
 <text class="name" x="3154" y="1014">suppliers</text>
 <line class="divider" x1="3140" y1="1024" x2="3730" y2="1024"/>
-<text class="attr" x="3152" y="1047">+id : INT</text>
-<text class="attr" x="3152" y="1069">+company_name : CHAR(100)</text>
-<text class="attr" x="3152" y="1091">+address : CHAR(150)</text>
+<text class="attr" x="3152" y="1047">+id : INTEGER</text>
+<text class="attr" x="3152" y="1069">+company_name : char(100)</text>
+<text class="attr" x="3152" y="1091">+address : char(150)</text>
 <rect class="node" x="3140" y="1246" width="590" height="216" rx="8"/>
 <text class="name" x="3154" y="1276">Invoice</text>
 <line class="divider" x1="3140" y1="1286" x2="3730" y2="1286"/>
-<text class="attr" x="3152" y="1309">+id : INT</text>
-<text class="attr" x="3152" y="1331">+supplierId : INT</text>
-<text class="attr" x="3152" y="1353">+arrivalDate : DATETIME</text>
-<text class="attr" x="3152" y="1375">+items : StoreItem[]</text>
+<text class="attr" x="3152" y="1309">+id : INTEGER</text>
+<text class="attr" x="3152" y="1331">+supplierId : INTEGER</text>
+<text class="attr" x="3152" y="1353">+arrivalDate : TIMESTAMP</text>
+<text class="attr" x="3152" y="1375">+items : array</text>
 <rect class="node" x="3140" y="1542" width="590" height="216" rx="8"/>
 <text class="name" x="3154" y="1572">StoreItem</text>
 <line class="divider" x1="3140" y1="1582" x2="3730" y2="1582"/>
-<text class="attr" x="3152" y="1605">+jeansId : INT</text>
-<text class="attr" x="3152" y="1627">+sizeId : INT</text>
-<text class="attr" x="3152" y="1649">+quantity : INT</text>
-<text class="attr" x="3152" y="1671">+purchasePrice : DECIMAL</text>
+<text class="attr" x="3152" y="1605">+jeansId : INTEGER</text>
+<text class="attr" x="3152" y="1627">+sizeId : INTEGER</text>
+<text class="attr" x="3152" y="1649">+quantity : INTEGER</text>
+<text class="attr" x="3152" y="1671">+purchasePrice : NUMERIC</text>
 <rect class="node" x="3140" y="1838" width="590" height="216" rx="8"/>
 <text class="name" x="3154" y="1868">DeliveryData</text>
 <line class="divider" x1="3140" y1="1878" x2="3730" y2="1878"/>
-<text class="attr" x="3152" y="1901">+addressId : INT</text>
-<text class="attr" x="3152" y="1923">+recipientPhone : STRING</text>
-<text class="attr" x="3152" y="1945">+deliveryTime : DATETIME</text>
-<text class="attr" x="3152" y="1967">+deliveryCost : DECIMAL</text>
+<text class="attr" x="3152" y="1901">+addressId : INTEGER</text>
+<text class="attr" x="3152" y="1923">+recipientPhone : TEXT</text>
+<text class="attr" x="3152" y="1945">+deliveryTime : TIMESTAMP</text>
+<text class="attr" x="3152" y="1967">+deliveryCost : NUMERIC</text>
 <rect class="node" x="3140" y="2134" width="590" height="250" rx="8"/>
 <text class="name" x="3154" y="2164">catalog</text>
 <line class="divider" x1="3140" y1="2174" x2="3730" y2="2174"/>
-<text class="attr" x="3152" y="2197">+id : INT</text>
-<text class="attr" x="3152" y="2219">+product_id : INT</text>
-<text class="attr" x="3152" y="2241">+retail_price : INT</text>
+<text class="attr" x="3152" y="2197">+id : INTEGER</text>
+<text class="attr" x="3152" y="2219">+product_id : INTEGER</text>
+<text class="attr" x="3152" y="2241">+retail_price : INTEGER</text>
 <text class="attr" x="3152" y="2263">+is_active : BOOLEAN</text>
 <text class="attr" x="3152" y="2285">+added_at : TIMESTAMP</text>
 <rect class="node" x="4140" y="620" width="590" height="250" rx="8"/>
 <text class="name" x="4154" y="650">director</text>
 <line class="divider" x1="4140" y1="660" x2="4730" y2="660"/>
-<text class="attr" x="4152" y="683">+id : INT</text>
-<text class="attr" x="4152" y="705">+user_id : INT</text>
-<text class="attr" x="4152" y="727">+type : CHAR(50)</text>
+<text class="attr" x="4152" y="683">+id : INTEGER</text>
+<text class="attr" x="4152" y="705">+user_id : INTEGER</text>
+<text class="attr" x="4152" y="727">+type : char(50)</text>
 <text class="attr" x="4152" y="749">+time_start : TIMESTAMP</text>
 <text class="attr" x="4152" y="771">+time_end : TIMESTAMP</text>
 <rect class="node" x="4140" y="950" width="590" height="148" rx="8"/>
 <text class="name" x="4154" y="980">ReportPeriod</text>
 <line class="divider" x1="4140" y1="990" x2="4730" y2="990"/>
-<text class="attr" x="4152" y="1013">+from : DATETIME</text>
-<text class="attr" x="4152" y="1035">+to : DATETIME</text>
+<text class="attr" x="4152" y="1013">+from : TIMESTAMP</text>
+<text class="attr" x="4152" y="1035">+to : TIMESTAMP</text>
 <rect class="node" x="4140" y="1178" width="590" height="182" rx="8"/>
 <text class="name" x="4154" y="1208">ReportRow</text>
 <line class="divider" x1="4140" y1="1218" x2="4730" y2="1218"/>
-<text class="attr" x="4152" y="1241">+jeansName : STRING</text>
-<text class="attr" x="4152" y="1263">+quantity : INT</text>
-<text class="attr" x="4152" y="1285">+revenue : DECIMAL</text>
+<text class="attr" x="4152" y="1241">+jeansName : TEXT</text>
+<text class="attr" x="4152" y="1263">+quantity : INTEGER</text>
+<text class="attr" x="4152" y="1285">+revenue : NUMERIC</text>
 <rect class="node" x="4140" y="1440" width="590" height="182" rx="8"/>
 <text class="name" x="4154" y="1470">SalesReport</text>
 <line class="divider" x1="4140" y1="1480" x2="4730" y2="1480"/>
 <text class="attr" x="4152" y="1503">+period : ReportPeriod</text>
-<text class="attr" x="4152" y="1525">+rows : ReportRow[]</text>
-<text class="attr" x="4152" y="1547">+total : DECIMAL</text>
+<text class="attr" x="4152" y="1525">+rows : array</text>
+<text class="attr" x="4152" y="1547">+total : NUMERIC</text>
 <rect class="node" x="140" y="5354" width="730" height="131" rx="8"/>
 <text class="name" x="154" y="5384">ServerController</text>
 <line class="divider" x1="140" y1="5394" x2="870" y2="5394"/>
